@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="soft_bg">#F7F2EA</color>
+    <color name="soft_surface">#FFFFFF</color>
+    <color name="soft_field_bg">#FBF8F3</color>
+    <color name="soft_accent">#C88A65</color>
+    <color name="soft_accent_dark">#B06D46</color>
+    <color name="soft_text_primary">#2C3E50</color>
+    <color name="soft_text_secondary">#5A6B7C</color>
+    <color name="soft_border">#E6DDD0</color>
+    <color name="soft_badge_bg">#EFE6D8</color>
+    <color name="soft_approve">#4E8D68</color>
+    <color name="soft_decline">#C95A49</color>
+    <color name="soft_complete">#4A7C9B</color>
+    <color name="soft_cancel">#D4883A</color>
+    <color name="white">#FFFFFF</color>
 </resources>

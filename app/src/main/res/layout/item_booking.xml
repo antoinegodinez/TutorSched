@@ -3,81 +3,57 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    app:cardCornerRadius="8dp"
-    app:cardElevation="2dp">
+    android:layout_marginBottom="14dp"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="5dp"
+    app:cardBackgroundColor="@color/soft_surface">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="18dp">
 
         <TextView
             android:id="@+id/tvBookingTutor"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Tutor"
-            android:textStyle="bold"
             android:textSize="16sp"
-            android:textColor="#333333" />
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/soft_text_primary" />
 
         <TextView
             android:id="@+id/tvBookingSubject"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Subject"
             android:textSize="14sp"
-            android:textColor="#666666"
+            android:textColor="@color/soft_text_secondary"
             android:layout_marginTop="4dp" />
 
         <TextView
             android:id="@+id/tvBookingDateTime"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Date &amp; Time"
-            android:textSize="14sp"
-            android:textColor="#5A6B7C"
+            android:textSize="13sp"
+            android:textColor="@color/soft_text_secondary"
             android:layout_marginTop="4dp" />
 
         <TextView
             android:id="@+id/tvBookingStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Status"
+            android:text="Status: Pending"
+            android:textSize="12sp"
             android:textStyle="bold"
-            android:textSize="14sp"
-            android:textColor="#E65100"
-            android:layout_marginTop="8dp" />
-
-        <LinearLayout
-            android:id="@+id/llLearnerActions"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="12dp"
-            android:visibility="gone">
-
-            <Button
-                android:id="@+id/btnCancelBooking"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="wrap_content"
-                android:text="Cancel"
-                android:backgroundTint="#FB8C00"
-                android:textColor="#FFFFFF"
-                android:layout_marginEnd="8dp" />
-
-            <Button
-                android:id="@+id/btnDeleteBooking"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="wrap_content"
-                android:text="Delete"
-                android:backgroundTint="#C62828"
-                android:textColor="#FFFFFF" />
-        </LinearLayout>
-
+            android:textColor="@color/soft_accent_dark"
+            android:background="@drawable/bg_soft_pill"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:layout_marginTop="10dp" />
 
         <LinearLayout
             android:id="@+id/llTutorActions"
@@ -91,32 +67,64 @@
                 android:id="@+id/btnApproveBooking"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="44dp"
                 android:text="Approve"
-                android:backgroundTint="#4CAF50"
-                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:backgroundTint="@color/soft_approve"
+                android:textColor="@color/white"
                 android:layout_marginEnd="6dp" />
 
             <Button
                 android:id="@+id/btnDeclineBooking"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="44dp"
                 android:text="Decline"
-                android:backgroundTint="#E53935"
-                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:backgroundTint="@color/soft_decline"
+                android:textColor="@color/white"
                 android:layout_marginEnd="6dp" />
 
             <Button
                 android:id="@+id/btnCompleteBooking"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="44dp"
                 android:text="Complete"
-                android:backgroundTint="#1E88E5"
-                android:textColor="#FFFFFF" />
+                android:textSize="13sp"
+                android:backgroundTint="@color/soft_complete"
+                android:textColor="@color/white" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llLearnerActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="12dp"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/btnCancelBooking"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="44dp"
+                android:text="Cancel"
+                android:textSize="13sp"
+                android:backgroundTint="@color/soft_cancel"
+                android:textColor="@color/white"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btnDeleteBooking"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="44dp"
+                android:text="Delete"
+                android:textSize="13sp"
+                android:backgroundTint="@color/soft_decline"
+                android:textColor="@color/white" />
         </LinearLayout>
 
     </LinearLayout>
-
 </androidx.cardview.widget.CardView>

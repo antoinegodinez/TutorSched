@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#FFFFFF">
+    android:background="@color/soft_bg">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -12,108 +13,176 @@
         android:gravity="center"
         android:padding="24dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="TutorSched"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:textColor="#3F51B5" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Tutorial Session Scheduler"
-            android:textSize="14sp"
-            android:textColor="#666666"
-            android:layout_marginBottom="28dp" />
-
-        <EditText
-            android:id="@+id/etFullName"
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Full Name (for new accounts)"
-            android:inputType="textPersonName"
-            android:minHeight="48dp"
-            android:paddingHorizontal="12dp"
-            android:layout_marginBottom="12dp" />
+            app:cardCornerRadius="20dp"
+            app:cardElevation="6dp"
+            app:cardBackgroundColor="@color/soft_surface">
 
-        <EditText
-            android:id="@+id/etEmail"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Email Address"
-            android:inputType="textEmailAddress"
-            android:minHeight="48dp"
-            android:paddingHorizontal="12dp"
-            android:layout_marginBottom="12dp" />
-
-        <EditText
-            android:id="@+id/etPassword"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Password (6+ characters)"
-            android:inputType="textPassword"
-            android:minHeight="48dp"
-            android:paddingHorizontal="12dp"
-            android:layout_marginBottom="16dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Select Role"
-            android:textStyle="bold"
-            android:textColor="#333333"
-            android:layout_marginBottom="6dp" />
-
-        <RadioGroup
-            android:id="@+id/rgRole"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginBottom="20dp">
-
-            <RadioButton
-                android:id="@+id/rbLearner"
-                android:layout_width="0dp"
-                android:layout_weight="1"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:checked="true"
-                android:text="Learner" />
+                android:orientation="vertical"
+                android:padding="24dp">
 
-            <RadioButton
-                android:id="@+id/rbTutor"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="wrap_content"
-                android:text="Tutor" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TutorSched"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/soft_text_primary" />
 
-            <RadioButton
-                android:id="@+id/rbCoordinator"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="wrap_content"
-                android:text="Coordinator" />
-        </RadioGroup>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tutorial Session Scheduler"
+                    android:textSize="14sp"
+                    android:textColor="@color/soft_text_secondary"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="20dp" />
 
-        <Button
-            android:id="@+id/btnSignIn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Sign In"
-            android:backgroundTint="#3F51B5"
-            android:textColor="#FFFFFF"
-            android:minHeight="48dp"
-            android:layout_marginBottom="8dp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Full Name (for new accounts)"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/soft_text_primary"
+                    android:layout_marginBottom="6dp" />
 
-        <Button
-            android:id="@+id/btnRegister"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Create New Account"
-            android:backgroundTint="#5C6BC0"
-            android:textColor="#FFFFFF"
-            android:minHeight="48dp" />
+                <EditText
+                    android:id="@+id/etFullName"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint="Enter your name"
+                    android:inputType="textPersonName"
+                    android:autofillHints="name"
+                    android:textSize="14sp"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="@color/soft_text_primary"
+                    android:textColorHint="@color/soft_text_secondary"
+                    android:background="@drawable/bg_soft_input"
+                    android:layout_marginBottom="14dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Email"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/soft_text_primary"
+                    android:layout_marginBottom="6dp" />
+
+                <EditText
+                    android:id="@+id/etEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint="Enter email"
+                    android:inputType="textEmailAddress"
+                    android:autofillHints="emailAddress"
+                    android:textSize="14sp"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="@color/soft_text_primary"
+                    android:textColorHint="@color/soft_text_secondary"
+                    android:background="@drawable/bg_soft_input"
+                    android:layout_marginBottom="14dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Password"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/soft_text_primary"
+                    android:layout_marginBottom="6dp" />
+
+                <EditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:hint="Enter password (6+ characters)"
+                    android:inputType="textPassword"
+                    android:autofillHints="password"
+                    android:textSize="14sp"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="@color/soft_text_primary"
+                    android:textColorHint="@color/soft_text_secondary"
+                    android:background="@drawable/bg_soft_input"
+                    android:layout_marginBottom="16dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Select Role"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/soft_text_primary"
+                    android:layout_marginBottom="6dp" />
+
+                <RadioGroup
+                    android:id="@+id/rgRole"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="20dp">
+
+                    <RadioButton
+                        android:id="@+id/rbLearner"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="48dp"
+                        android:checked="true"
+                        android:textSize="13sp"
+                        android:textColor="@color/soft_text_primary"
+                        android:text="Learner" />
+
+                    <RadioButton
+                        android:id="@+id/rbTutor"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="48dp"
+                        android:textSize="13sp"
+                        android:textColor="@color/soft_text_primary"
+                        android:text="Tutor" />
+
+                    <RadioButton
+                        android:id="@+id/rbCoordinator"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="48dp"
+                        android:textSize="13sp"
+                        android:textColor="@color/soft_text_primary"
+                        android:text="Coordinator" />
+                </RadioGroup>
+
+                <Button
+                    android:id="@+id/btnSignIn"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="SIGN IN"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/white"
+                    android:backgroundTint="@color/soft_accent"
+                    android:layout_marginBottom="10dp" />
+
+                <Button
+                    android:id="@+id/btnRegister"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="CREATE ACCOUNT"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/white"
+                    android:backgroundTint="@color/soft_accent_dark" />
+
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
 
     </LinearLayout>
 </ScrollView>

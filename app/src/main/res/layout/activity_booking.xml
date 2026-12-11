@@ -1,53 +1,148 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp"
-    android:background="#FFFFFF">
+    android:padding="20dp"
+    android:background="@color/soft_bg">
 
-    <TextView
-        android:id="@+id/tvSelectedTutor"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Book a Session"
-        android:textSize="20sp"
-        android:textStyle="bold"
-        android:textColor="#3F51B5"
-        android:layout_marginBottom="24dp"/>
-
-    <EditText
-        android:id="@+id/etBookingDate"
+    <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Date (YYYY-MM-DD)"
-        android:inputType="date"
-        android:padding="12dp"
-        android:layout_marginBottom="16dp"/>
+        app:cardCornerRadius="20dp"
+        app:cardElevation="6dp"
+        app:cardBackgroundColor="@color/soft_surface">
 
-    <EditText
-        android:id="@+id/etStartTime"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Start Time (e.g. 10:00 AM)"
-        android:padding="12dp"
-        android:layout_marginBottom="16dp"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-    <EditText
-        android:id="@+id/etEndTime"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="End Time (e.g. 11:00 AM)"
-        android:padding="12dp"
-        android:layout_marginBottom="24dp"/>
+            <TextView
+                android:id="@+id/tvSelectedTutor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Book a Session"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/soft_text_primary"
+                android:layout_marginBottom="18dp" />
 
-    <Button
-        android:id="@+id/btnSubmitBooking"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Submit Booking"
-        android:backgroundTint="#3F51B5"
-        android:textColor="#FFFFFF"
-        android:padding="12dp"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Date"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/soft_text_primary"
+                android:layout_marginBottom="6dp" />
+
+            <EditText
+                android:id="@+id/etBookingDate"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Select date"
+                android:focusable="false"
+                android:clickable="true"
+                android:textSize="14sp"
+                android:paddingHorizontal="14dp"
+                android:textColor="@color/soft_text_primary"
+                android:textColorHint="@color/soft_text_secondary"
+                android:background="@drawable/bg_soft_input"
+                android:layout_marginBottom="16dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="22dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="8dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Start Time"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/soft_text_primary"
+                        android:layout_marginBottom="6dp" />
+
+                    <EditText
+                        android:id="@+id/etStartTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="Select"
+                        android:focusable="false"
+                        android:clickable="true"
+                        android:textSize="14sp"
+                        android:paddingHorizontal="12dp"
+                        android:textColor="@color/soft_text_primary"
+                        android:textColorHint="@color/soft_text_secondary"
+                        android:background="@drawable/bg_soft_input" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginStart="8dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="End Time"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/soft_text_primary"
+                        android:layout_marginBottom="6dp" />
+
+                    <EditText
+                        android:id="@+id/etEndTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:hint="Select"
+                        android:focusable="false"
+                        android:clickable="true"
+                        android:textSize="14sp"
+                        android:paddingHorizontal="12dp"
+                        android:textColor="@color/soft_text_primary"
+                        android:textColorHint="@color/soft_text_secondary"
+                        android:background="@drawable/bg_soft_input" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnSubmitBooking"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="SUBMIT REQUEST"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/soft_accent"
+                android:layout_marginBottom="12dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Initial Status: Pending"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:textColor="@color/soft_text_secondary" />
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
 
 </LinearLayout>

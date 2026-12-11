@@ -4,46 +4,74 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
-    android:background="#FFFFFF">
+    android:background="@color/soft_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="10dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="TutorSched"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/soft_text_primary" />
+
+        <Button
+            android:id="@+id/btnLogout"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="Logout"
+            android:textSize="13sp"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/soft_decline" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/tvGreeting"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Hello, Student!"
-        android:textSize="18sp"
+        android:textSize="15sp"
         android:textStyle="bold"
-        android:textColor="#333333"
-        android:layout_marginBottom="4dp" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Available Tutors"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="#3F51B5"
+        android:textColor="@color/soft_text_secondary"
+        android:background="@drawable/bg_soft_pill"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp"
         android:layout_marginBottom="12dp" />
 
     <Button
         android:id="@+id/btnViewMyBookings"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="View My Bookings"
-        android:backgroundTint="#3F51B5"
-        android:textColor="#FFFFFF"
-        android:layout_marginBottom="12dp" />
+        android:layout_height="48dp"
+        android:text="My Bookings"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/soft_accent"
+        android:layout_marginBottom="16dp" />
 
-    <Button
-        android:id="@+id/btnLogout"
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Log Out"
-        android:layout_marginBottom="16dp" />
+        android:text="Available Tutors"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/soft_text_primary"
+        android:layout_marginBottom="10dp" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewTutors"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:clipToPadding="false" />
 
 </LinearLayout>

@@ -4,31 +4,33 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
-    android:background="#FFFFFF">
+    android:background="@color/soft_bg">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:layout_marginBottom="16dp">
+        android:layout_marginBottom="8dp">
 
         <TextView
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
-            android:text="Coordinator Dashboard"
-            android:textSize="20sp"
+            android:text="Coordinator Oversight"
+            android:textSize="22sp"
             android:textStyle="bold"
-            android:textColor="#3F51B5" />
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/soft_text_primary" />
 
         <Button
             android:id="@+id/btnLogout"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:text="Logout"
-            android:backgroundTint="#E53935"
-            android:textColor="#FFFFFF" />
+            android:textSize="13sp"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/soft_decline" />
     </LinearLayout>
 
     <TextView
@@ -36,9 +38,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Hello, Coordinator!"
-        android:textSize="16sp"
+        android:textSize="15sp"
         android:textStyle="bold"
-        android:textColor="#333333"
+        android:textColor="@color/soft_text_secondary"
+        android:background="@drawable/bg_soft_pill"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp"
         android:layout_marginBottom="10dp" />
 
     <TextView
@@ -48,9 +53,10 @@
         android:text="Total: 0 | Pending: 0 | Confirmed: 0 | Completed: 0"
         android:textSize="13sp"
         android:textStyle="bold"
-        android:textColor="#3F51B5"
-        android:background="#EEF1FB"
-        android:padding="10dp"
+        android:textColor="@color/soft_accent_dark"
+        android:background="@drawable/bg_soft_input"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp"
         android:layout_marginBottom="12dp" />
 
     <TextView
@@ -58,8 +64,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="No bookings found yet."
-        android:textSize="15sp"
-        android:textColor="#666666"
+        android:textSize="14sp"
+        android:textColor="@color/soft_text_secondary"
         android:gravity="center"
         android:padding="24dp"
         android:visibility="gone" />
@@ -67,6 +73,7 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewCoordinatorLogs"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:clipToPadding="false" />
 
 </LinearLayout>
