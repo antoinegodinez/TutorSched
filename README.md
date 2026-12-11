@@ -1,24 +1,33 @@
 # 📚 TutorSched - Mobile Tutoring Scheduling System
 
-An Android application developed as a final project for Individual Laboratory (INTPROG). TutorSched connects Learners, Tutors, and Coordinators to manage academic tutorial sessions, availability, and booking requests seamlessly.
+An Android application developed as a final project for Individual Laboratory (INTPROG). TutorSched connects **Learners**, **Tutors**, and **Coordinators** to manage academic tutorial sessions, tutor availability, and booking requests with real-time Cloud Firestore synchronization and conflict prevention.
 
-## 🚀 Project Overview & Phases
-Following a structured 4-phase development lifecycle:
-* **Phase 1: Analysis, Design & Local Prototype** – Screen navigation, data models, and local mock data displayed via RecyclerView.
-* **Phase 2: Firebase Foundation** – Firebase Authentication and Cloud Firestore setup for cloud data synchronization.
-* **Phase 3: Complete Functional Application** – Full CRUD operations, input validation, and case-specific workflows.
-* **Phase 4: Testing, Refinement & Defense** – Bug resolution, functional testing, and final code defense.
+## 🚀 Key Features & Workflow
+* **Role-Based Authentication & Profiles (`LoginActivity`):**
+  * Sign in or create an account with role assignment (**Learner**, **Tutor**, or **Coordinator**) backed by Firebase Authentication and Cloud Firestore (`users/{uid}`).
+* **Learner Dashboard & Dynamic Tutor Directory (`MainActivity`):**
+  * Loads active tutor profiles dynamically from Cloud Firestore (`tutorProfiles`), displaying tutor names, subjects, and available schedules.
+* **Session Booking & Scheduling Validation (`BookingActivity`):**
+  * Interactive date and start/end time pickers with input validation (blocks empty fields, past dates, past times on the current day, and invalid `endTime <= startTime` ranges).
+  * Displays each tutor's listed availability window and checks selected times against that schedule.
+  * Prevents double-booking by checking existing `Confirmed` sessions on the selected date for time-interval overlaps (`proposedStart < existingEnd && proposedEnd > existingStart`).
+* **Learner Booking Management (`MyBookingsActivity`):**
+  * Tracks bookings chronologically (`Pending`, `Confirmed`, `Declined`, `Cancelled`, `Completed`) and allows learners to cancel or delete eligible pending requests (with delete confirmation and automatic hiding of actions once confirmed or completed).
+* **Tutor Schedule & Request Management (`TutorScheduleActivity`):**
+  * Displays incoming requests sorted chronologically, re-checks confirmed sessions for time-interval conflicts before approving (`Confirmed`), allows declining (`Declined`), and supports marking `Confirmed` sessions as `Completed`.
+* **Coordinator Oversight (`CoordinatorDashboardActivity`):**
+  * Provides system-wide summary metrics (`Total`, `Pending`, `Confirmed`, `Completed`) and read-only monitoring across all tutor–learner sessions.
 
-## 🛠️ Tech Stack & Architecture
+## 🗄️ Database Architecture (Cloud Firestore)
+* **`users/{userId}`:** `fullName`, `email`, `role`, `createdAt`
+* **`tutorProfiles/{tutorId}`:** `tutorId`, `fullName`, `subjects`, `availability`, `isAvailable`
+* **`bookings/{bookingId}`:** `learnerId`, `learnerName`, `tutorId`, `tutorName`, `subject`, `sessionDate`, `startTime`, `endTime`, `startMinutes`, `endMinutes`, `timeSlot`, `status`, `createdAt`, `updatedAt`
+
+## 🛠️ Tech Stack
 * **Language:** Kotlin
-* **UI Components:** Views, RecyclerView, Custom Adapters, XML Layouts.
-* **Backend & Database:** Firebase Authentication & Cloud Firestore.
+* **UI & Navigation:** Android Views, RecyclerView, Custom Adapters, Explicit Intents, XML Layouts
+* **Backend & Database:** Firebase Authentication & Cloud Firestore
 * **IDE:** Android Studio
 
-## 👥 User Roles
-* **Learner:** Browse available tutors, check subjects, and book tutorial sessions.
-* **Tutor:** Manage availability, view pending requests, and approve/reject sessions.
-* **Coordinator:** Oversee platform records and user management.
-
 ---
-*Developed for University of Cebu - Banilad | College of Computer Studies*
+*Developed for University of Cebu - Banilad | College of Computer Studies.*
