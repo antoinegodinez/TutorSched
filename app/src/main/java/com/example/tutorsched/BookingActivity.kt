@@ -4,6 +4,7 @@ import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -31,6 +32,7 @@ class BookingActivity : AppCompatActivity() {
         auth = FirebaseAuth.getInstance()
 
         val tvTitle = findViewById<TextView>(R.id.tvSelectedTutor)
+        val tvAvailability = findViewById<TextView?>(R.id.tvTutorAvailability)
         val etDate = findViewById<EditText>(R.id.etBookingDate)
         val etStart = findViewById<EditText>(R.id.etStartTime)
         val etEnd = findViewById<EditText>(R.id.etEndTime)
@@ -38,6 +40,7 @@ class BookingActivity : AppCompatActivity() {
 
         val tutorId = intent.getStringExtra("EXTRA_TUTOR_ID")?.trim().orEmpty()
         val tutorName = intent.getStringExtra("EXTRA_TUTOR_NAME")?.trim().orEmpty().ifEmpty { "Alex Smith" }
+        val availability = intent.getStringExtra("EXTRA_TUTOR_AVAILABILITY")?.trim().orEmpty()
         val rawSubject = (intent.getStringExtra("EXTRA_TUTOR_SUBJECTS")
             ?: intent.getStringExtra("EXTRA_TUTOR_SUBJECT")
             ?: "Programming, CS101").trim()
@@ -47,7 +50,16 @@ class BookingActivity : AppCompatActivity() {
             rawSubject
         }
 
-        tvTitle.text = "Book $tutorSubject with$tutorName"
+        tvTitle.text = "Book $tutorSubject with $tutorName"
+
+        if (tvAvailability != null) {
+            if (availability.isNotEmpty()) {
+                tvAvailability.text = "Available: $availability"
+                tvAvailability.visibility = View.VISIBLE
+            } else {
+                tvAvailability.visibility = View.GONE
+            }
+        }
 
         etDate.isFocusable = false
         etDate.isClickable = true
@@ -129,8 +141,27 @@ class BookingActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            // Lightweight check against the tutor's listed availability window (when two times are present)
+            val availTimes = Regex("""\b\d{1,2}:\d{2}\s*(?:AM|PM)\b""", RegexOption.IGNORE_CASE)
+                .findAll(availability)
+                .mapNotNull { parse12HourToMinutes(it.value.trim().uppercase(Locale.US)) }
+                .toList()
+
+            if (availTimes.size >= 2 && startMinutes != -1 && endMinutes != -1) {
+                val windowStart = minOf(availTimes[0], availTimes[1])
+                val windowEnd = maxOf(availTimes[0], availTimes[1])
+                if (startMinutes < windowStart || endMinutes > windowEnd) {
+                    Toast.makeText(
+                        this,
+                        "Selected time is outside $tutorName's listed availability ($availability).",
+                        Toast.LENGTH_LONG
+                    ).show()
+                    return@setOnClickListener
+                }
+            }
+
             btnSubmit.isEnabled = false
-            val timeSlot = "$startStr -$endStr"
+            val timeSlot = "$startStr - $endStr"
 
             db.collection("bookings")
                 .whereEqualTo("sessionDate", dateStr)
@@ -169,7 +200,7 @@ class BookingActivity : AppCompatActivity() {
                         btnSubmit.isEnabled = true
                         Toast.makeText(
                             this,
-                            "Time conflict with confirmed session ($conflictSlot) for $tutorName on$dateStr.",
+                            "Time conflict with confirmed session ($conflictSlot) for $tutorName on $dateStr.",
                             Toast.LENGTH_LONG
                         ).show()
                     } else {

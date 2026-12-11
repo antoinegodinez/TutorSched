@@ -107,7 +107,8 @@ class MainActivity : AppCompatActivity() {
                                 subjectField
                             }
 
-                            loadedTutors.add(Tutor(rawName, cleanSubject, "Available", tutorId))
+                            val availability = pDoc.getString("availability")?.trim().orEmpty()
+                            loadedTutors.add(Tutor(rawName, cleanSubject, "Available", tutorId, availability))
                         }
 
                         tutorList.clear()
@@ -116,9 +117,9 @@ class MainActivity : AppCompatActivity() {
                         } else {
                             tutorList.addAll(
                                 listOf(
-                                    Tutor("Alex Smith", "Programming, CS101", "Available", "tutor_1"),
-                                    Tutor("Jamie Reyes", "Database, SQL", "Available", "tutor_2"),
-                                    Tutor("Chris Morales", "Data Structures", "Available", "tutor_3")
+                                    Tutor("Alex Smith", "Programming, CS101", "Available", "tutor_1", "Tue/Thu 1:00 PM - 5:00 PM"),
+                                    Tutor("Jamie Reyes", "Database, SQL", "Available", "tutor_2", "Mon/Wed 10:00 AM - 3:00 PM"),
+                                    Tutor("Chris Morales", "Data Structures", "Available", "tutor_3", "Fri 9:00 AM - 2:00 PM")
                                 )
                             )
                         }

@@ -12,8 +12,10 @@ import com.example.tutorsched.BookingActivity
 import com.example.tutorsched.R
 import com.example.tutorsched.models.Tutor
 
-class TutorAdapter(private val context: Context, private val tutorList: List<Tutor>) :
-    RecyclerView.Adapter<TutorAdapter.TutorViewHolder>() {
+class TutorAdapter(
+    private val context: Context,
+    private val tutorList: List<Tutor>
+) : RecyclerView.Adapter<TutorAdapter.TutorViewHolder>() {
 
     class TutorViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val tvName: TextView = itemView.findViewById(R.id.tvTutorName)
@@ -29,13 +31,20 @@ class TutorAdapter(private val context: Context, private val tutorList: List<Tut
     override fun onBindViewHolder(holder: TutorViewHolder, position: Int) {
         val tutor = tutorList[position]
         holder.tvName.text = tutor.name
-        holder.tvSubjects.text = "Subjects: ${tutor.subjects}"
+
+        // Show available schedule right below subjects when present
+        holder.tvSubjects.text = if (tutor.availability.isNotBlank()) {
+            "Subjects: ${tutor.subjects}\nAvailable: ${tutor.availability}"
+        } else {
+            "Subjects: ${tutor.subjects}"
+        }
 
         holder.btnBook.setOnClickListener {
             val intent = Intent(context, BookingActivity::class.java).apply {
                 putExtra("EXTRA_TUTOR_ID", tutor.id)
                 putExtra("EXTRA_TUTOR_NAME", tutor.name)
                 putExtra("EXTRA_TUTOR_SUBJECTS", tutor.subjects)
+                putExtra("EXTRA_TUTOR_AVAILABILITY", tutor.availability)
             }
             context.startActivity(intent)
         }

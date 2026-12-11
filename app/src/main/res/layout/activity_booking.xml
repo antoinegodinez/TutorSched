@@ -32,6 +32,18 @@
                 android:layout_marginBottom="18dp" />
 
             <TextView
+                android:id="@+id/tvTutorAvailability"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Available: Tue/Thu 1:00 PM - 5:00 PM"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/soft_accent_dark"
+                android:layout_marginBottom="14dp"
+                android:visibility="gone" />
+
+
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Date"
