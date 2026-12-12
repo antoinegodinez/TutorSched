@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.SetOptions
 
 class LoginActivity : AppCompatActivity() {
 
@@ -32,38 +33,56 @@ class LoginActivity : AppCompatActivity() {
         btnSignIn.setOnClickListener {
             val email = etEmail.text.toString().trim()
             val password = etPassword.text.toString().trim()
+            val typedName = etFullName.text.toString().trim()
             val selectedRole = getSelectedRole(rgRole)
 
             if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Please enter both email and password", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Please enter your email and password", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            btnSignIn.isEnabled = false
+            setButtonsEnabled(false, btnSignIn, btnRegister)
             auth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this) { task ->
-                    btnSignIn.isEnabled = true
-                    if (task.isSuccessful) {
-                        val uid = auth.currentUser?.uid
-                        val typedName = etFullName.text.toString().trim()
-                        if (uid != null && typedName.isNotEmpty()) {
-                            db.collection("users").document(uid)
-                                .set(
-                                    mapOf(
-                                        "fullName" to typedName,
-                                        "email" to email,
-                                        "role" to selectedRole
-                                    ),
-                                    com.google.firebase.firestore.SetOptions.merge()
-                                )
-                        }
-                        openDashboardForRole(selectedRole, typedName.ifEmpty { email.substringBefore("@") })
-                    } else {
+                    if (!task.isSuccessful) {
+                        setButtonsEnabled(true, btnSignIn, btnRegister)
                         Toast.makeText(
                             this,
-                            "Sign-in failed: ${task.exception?.localizedMessage ?: "Check credentials"}",
+                            "Sign-in failed: ${task.exception?.localizedMessage ?: "Check email or password"}",
                             Toast.LENGTH_LONG
                         ).show()
+                        return@addOnCompleteListener
+                    }
+
+                    val user = auth.currentUser
+                    if (user != null) {
+                        val userRef = db.collection("users").document(user.uid)
+                        userRef.get().addOnSuccessListener { doc ->
+                            val savedName = doc.getString("fullName").orEmpty()
+                            val displayName = when {
+                                typedName.isNotEmpty() -> typedName
+                                savedName.isNotEmpty() -> savedName
+                                else -> email.substringBefore("@")
+                            }
+
+                            val profileUpdate = hashMapOf<String, Any>(
+                                "uid" to user.uid,
+                                "email" to email,
+                                "role" to selectedRole,
+                                "fullName" to displayName
+                            )
+                            userRef.set(profileUpdate, SetOptions.merge())
+
+                            setButtonsEnabled(true, btnSignIn, btnRegister)
+                            Toast.makeText(this, "Welcome, $displayName!", Toast.LENGTH_SHORT).show()
+                            openDashboard(selectedRole, displayName)
+                        }.addOnFailureListener {
+                            setButtonsEnabled(true, btnSignIn, btnRegister)
+                            val fallbackName = typedName.ifEmpty { email.substringBefore("@") }
+                            openDashboard(selectedRole, fallbackName)
+                        }
+                    } else {
+                        setButtonsEnabled(true, btnSignIn, btnRegister)
                     }
                 }
         }
@@ -74,41 +93,66 @@ class LoginActivity : AppCompatActivity() {
             val password = etPassword.text.toString().trim()
             val selectedRole = getSelectedRole(rgRole)
 
-            if (fullName.isEmpty() || email.isEmpty() || password.length < 6) {
-                Toast.makeText(
-                    this,
-                    "Enter your name, email, and a password (at least 6 characters)",
-                    Toast.LENGTH_SHORT
-                ).show()
+            if (fullName.isEmpty()) {
+                Toast.makeText(this, "Please enter your full name", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            if (email.isEmpty()) {
+                Toast.makeText(this, "Please enter your email address", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            btnRegister.isEnabled = false
+            val passwordError = validatePasswordStrength(password)
+            if (passwordError != null) {
+                Toast.makeText(this, passwordError, Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
+
+            setButtonsEnabled(false, btnSignIn, btnRegister)
             auth.createUserWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this) { task ->
-                    btnRegister.isEnabled = true
-                    if (task.isSuccessful) {
-                        val uid = auth.currentUser?.uid.orEmpty()
-                        val userDoc = hashMapOf(
-                            "uid" to uid,
-                            "fullName" to fullName,
-                            "email" to email,
-                            "role" to selectedRole
-                        )
-                        if (uid.isNotEmpty()) {
-                            db.collection("users").document(uid).set(userDoc)
-                        }
-                        Toast.makeText(this, "Account created as $selectedRole!", Toast.LENGTH_SHORT).show()
-                        openDashboardForRole(selectedRole, fullName)
-                    } else {
+                    if (!task.isSuccessful) {
+                        setButtonsEnabled(true, btnSignIn, btnRegister)
                         Toast.makeText(
                             this,
-                            "Registration failed: ${task.exception?.localizedMessage ?: "Try again"}",
+                            "Could not create account: ${task.exception?.localizedMessage ?: "Try again"}",
                             Toast.LENGTH_LONG
                         ).show()
+                        return@addOnCompleteListener
                     }
+
+                    val uid = auth.currentUser?.uid.orEmpty()
+                    val profileData = hashMapOf(
+                        "uid" to uid,
+                        "fullName" to fullName,
+                        "email" to email,
+                        "role" to selectedRole
+                    )
+                    if (uid.isNotEmpty()) {
+                        db.collection("users").document(uid).set(profileData)
+                    }
+
+                    setButtonsEnabled(true, btnSignIn, btnRegister)
+                    Toast.makeText(this, "Account created for $fullName!", Toast.LENGTH_SHORT).show()
+                    openDashboard(selectedRole, fullName)
                 }
         }
+    }
+
+    private fun validatePasswordStrength(password: String): String? {
+        if (password.length < 8) {
+            return "Password must be at least 8 characters long"
+        }
+        val hasLetter = password.any { it.isLetter() }
+        val hasDigit = password.any { it.isDigit() }
+        if (!hasLetter || !hasDigit) {
+            return "Password must include both letters and numbers"
+        }
+        return null
+    }
+
+    private fun setButtonsEnabled(enabled: Boolean, vararg buttons: Button) {
+        buttons.forEach { it.isEnabled = enabled }
     }
 
     private fun getSelectedRole(rgRole: RadioGroup): String {
@@ -119,14 +163,14 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    private fun openDashboardForRole(role: String, displayName: String) {
-        val destination = when (role) {
+    private fun openDashboard(role: String, userName: String) {
+        val targetActivity = when (role) {
             "TUTOR" -> TutorScheduleActivity::class.java
             "COORDINATOR" -> CoordinatorDashboardActivity::class.java
             else -> MainActivity::class.java
         }
-        val intent = Intent(this, destination).apply {
-            putExtra("EXTRA_USER_NAME", displayName)
+        val intent = Intent(this, targetActivity).apply {
+            putExtra("EXTRA_USER_NAME", userName)
             putExtra("EXTRA_USER_ROLE", role)
         }
         startActivity(intent)
